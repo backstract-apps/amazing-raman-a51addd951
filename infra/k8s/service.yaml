@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: amazing-raman-a51addd951-srv
+  namespace: apps-release
+spec:
+  selector:
+    app: amazing-raman-a51addd951
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: amazing-raman-a51addd951-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-central-1-backstractelb-fe2d00-coll-dcb63d8d88db4f448ccc1d0e103bf30d/ # e.g. /infallible-naveen-... amazing-raman-a51addd951/
+  scaleTargetRef:
+    name: amazing-raman-a51addd951-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: amazing-raman-a51addd951-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
